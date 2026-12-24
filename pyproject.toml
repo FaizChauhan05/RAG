@@ -4,4 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "chromadb>=1.5.9",
+    "langchain-text-splitters>=1.2.0",
+    "mineru>=4.4.6",
+    "pymupdf>=2.3",
+    "sentence-transformers>=6.3.0",
+]
