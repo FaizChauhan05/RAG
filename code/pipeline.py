@@ -45,24 +45,3 @@ def build_vector_db():
     )
 
     print(f"Stored {collection.count()} vectors in ./chroma_db")
-
-
-def search(query: str, top_k: int = 3):
-    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-    query_vector = model.encode([query], normalize_embeddings=True).tolist()
-
-    client = chromadb.PersistentClient(path="./chroma_db")
-    collection = client.get_collection(name="research_papers")
-
-    results = collection.query(
-        query_embeddings=query_vector,
-        n_results=top_k,
-    )
-
-    for doc, meta in zip(results["documents"][0], results["metadatas"][0]):
-        print(f"\n--- {meta['filename']} (Page {meta['page']}) ---")
-        print(doc[:300], "...")
-
-
-if __name__ == "__main__":
-    build_vector_db()
