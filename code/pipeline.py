@@ -4,6 +4,7 @@ from sentence_transformers import SentenceTransformer
 import chromadb
 
 
+
 def build_vector_db():
     pages = parse_pdfs()
     print(f"Found {len(pages)} pages")  # quick sanity check
