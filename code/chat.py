@@ -39,4 +39,4 @@ while True:
     
     previous_id = interaction.id
     
-    print(f"\nAI:\n{interaction.output_text}")    
+    print(f"\nAI:\n{interaction.output_text}")     
