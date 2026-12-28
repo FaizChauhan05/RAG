@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "paper": "2005.11401v4.pdf",
+    "page": 17,
+    "question": "In the original RAG paper, how much CPU memory did the uncompressed FAISS Wikipedia index require, and what did it drop to after compression?",
+    "expected_answer": "The uncompressed FAISS Wikipedia document index required ~100 GB of CPU memory, which was reduced to 36 GB using FAISS compression tools."
+  },
+  {
+    "id": "q2",
+    "paper": "2005.11401v4.pdf",
+    "page": 17,
+    "question": "In the original RAG paper, which library and GPU setup were used for distributed training of the RAG models and BART baselines?",
+    "expected_answer": "Fairseq with mixed precision floating point arithmetic, distributed across 8, 32GB NVIDIA V100 GPUs."
+  },
+  {
+    "id": "q3",
+    "paper": "2005.11401v4.pdf",
+    "page": 19,
+    "question": "How many trainable parameters does the RAG model have in total, and what are the exact dimensions of the non-parametric memory index?",
+    "expected_answer": "626M trainable parameters (110M for the BERT-base query encoder and 406M for BART-large; document encoder is 110M but frozen). The non-parametric index has 21M 728-dimensional vectors (15.3B values)."
+  },
+  {
+    "id": "q4",
+    "paper": "2312.10997v5.pdf",
+    "page": 15,
+    "question": "According to the RAG survey, which evaluation framework measures Counterfactual Robustness specifically using the R-Rate (Reappearance Rate) metric?",
+    "expected_answer": "RECALL."
+  },
+  {
+    "id": "q5",
+    "paper": "2403.10131v2.pdf",
+    "page": 4,
+    "question": "In RAFT, what exact delimiter tags are used to wrap verbatim citations from the original context inside Chain-of-Thought answers?",
+    "expected_answer": "##begin_quote## and ##end_quote##."
+  },
+  {
+    "id": "q6",
+    "paper": "2403.10131v2.pdf",
+    "page": 7,
+    "question": "In RAFT's ablation study on Chain-of-Thought (Table 2), what were the exact score gains on HotpotQA and HuggingFace when adding CoT compared to RAFT w/o CoT?",
+    "expected_answer": "9.66% gain on HotpotQA (25.62 to 35.28) and 14.93% gain on HuggingFace (59.07 to 74.00)."
+  },
+  {
+    "id": "q7",
+    "paper": "2407.02485v1.pdf",
+    "page": 6,
+    "question": "In RankRAG, how many NVIDIA A100 GPUs and how many total hours were used to train Llama3-RankRAG-8B versus Llama3-RankRAG-70B?",
+    "expected_answer": "RankRAG-8B used 32 NVIDIA A100 GPUs for 10 hours (4 hours Stage-I, 6 hours Stage-II). RankRAG-70B used 128 NVIDIA A100 GPUs for 16 hours (4 hours Stage-I, 12 hours Stage-II)."
+  },
+  {
+    "id": "q8",
+    "paper": "2407.02485v1.pdf",
+    "page": 9,
+    "question": "Approximately how many ranking pairs are used to train RankRAG, and what fraction of the MS MARCO dataset already yielded compelling results in Figure 4?",
+    "expected_answer": "~50k ranking pairs total; 5k ranking data (~1% of the MS MARCO dataset) already achieved compelling results."
+  },
+  {
+    "id": "q9",
+    "paper": "2407.11046v4.pdf",
+    "page": 6,
+    "question": "In the LoRA survey, when fine-tuning LLaMA2-7B on a single NVIDIA RTX 4090 (24GB) GPU, how much memory does LoRA require compared to full fine-tuning, and how much faster is it?",
+    "expected_answer": "Full fine-tuning requires ~60GB of memory, whereas LoRA requires ~23GB (reducing optimization memory by ~25GB and gradient memory by ~14GB) and is 1.9x faster."
+  },
+  {
+    "id": "q10",
+    "paper": "2409.03444v1.pdf",
+    "page": 29,
+    "question": "In the MIT domain adaptation paper, how many total spider silk papers were successfully downloaded from the initial 4,520 collected on Web of Science, and what was the breakdown across API, manual, and library requests?",
+    "expected_answer": "4,323 papers (95.6% yield): 1,603 via publisher APIs (420 Wiley, 450 Springer Nature, 733 Elsevier), 2,638 manually downloaded, and 82 out of 98 interlibrary requests via MIT Illiad."
+  },
+  {
+    "id": "q11",
+    "paper": "2409.03444v1.pdf",
+    "page": 40,
+    "question": "Which fine-tuned image synthesis model and LoRA rank were used to induce leaf microstructure patterns in the MIT paper?",
+    "expected_answer": "lamm-mit/leaf-FLUX.1-dev (rank r=16, alpha=16, 2,000 steps) and the larger alternative lamm-mit/leaf-L-FLUX.1-dev (rank r=64, alpha=64, 4,000 steps)."
+  },
+  {
+    "id": "q12",
+    "paper": "2410.12837v1.pdf",
+    "page": 10,
+    "question": "According to the 2024 comprehensive RAG survey, which legal document was HyPA-RAG tested on, and by how much did RAPTOR improve accuracy on the QuALITY benchmark when paired with GPT-4?",
+    "expected_answer": "HyPA-RAG was tested on NYC Local Law 144 (LL144). RAPTOR improved QuALITY benchmark accuracy by 20% when paired with GPT-4."
+  },
+  {
+    "id": "q13",
+    "paper": "2410.19878v3.pdf",
+    "page": 4,
+    "question": "In the PEFT survey, how many GPU hours does full SFT require compared to PEFT in the sustainability example, and what training token-to-parameter ratio is cited for Chinchilla scaling?",
+    "expected_answer": "Full SFT requiring 4 million GPU hours can be reduced to 400K GPU hours or less with PEFT. The Chinchilla approximate token-to-parameter ratio is 17:1."
+  },
+  {
+    "id": "q14",
+    "paper": "2411.09539v2.pdf",
+    "page": 8,
+    "question": "In the limited-data fine-tuning guide, what are the recommended default learning rate, batch size per GPU, LoRA rank/alpha, and dropout for low-resource SFT?",
+    "expected_answer": "Learning rate between 5e-6 and 5e-5 (2e-5 effective default), batch size 1-8 per GPU with gradient accumulation, LoRA rank and alpha of 16, and 0.05 dropout."
+  },
+  {
+    "id": "q15",
+    "paper": "2501.09136v4.pdf",
+    "page": 28,
+    "question": "In the Agentic Document Workflows (ADW) invoice payment example in the Agentic RAG survey, what is the original invoice amount, early payment discount, and final recommended payment amount?",
+    "expected_answer": "Invoice INV-2025-045 for $15,000.00, with a 2% early payment discount (if paid by 2025-04-10) reducing the amount due to $14,700.00."
+  }
+]
