@@ -1,32 +1,37 @@
-import pymupdf
 from pathlib import Path
 
+import pymupdf
+from docx import Document  # uv add python-docx
 
-def parse_pdfs(folder_path : str | Path = "./data/research_papers") -> list[dict]:
-    documents = []
-    for pdf in Path(folder_path).glob("*.pdf"):
-        try:
-            with pymupdf.open(pdf) as parsed:
-                metadata = parsed.metadata or {}
-                for page_num, page in enumerate(parsed, start = 1):
-                    text = page.get_text("text", sort = True).strip()
-            
-                    
-                    documents.append({
-                        "filename" : pdf.name, 
-                        "page" : page_num,
-                        "text" : text,
-                        "metadata" : {
-                            "title": metadata.get("title") or pdf.stem,
-                            "author": metadata.get("author") or "Unkown",
-                            "subject": metadata.get("subject") or ""
-                        },
-                    })
-        except Exception as e:
-            print(f"Skipping {pdf.name}: {e}")
-        
-    return documents
-if __name__ == "__main__":
-    
-    pages = parse_pdfs()
-    print(f"Extracted {len(pages)} non_empty pages")
+
+def load_file(file_path: Path) -> list[dict]:
+    ext = file_path.suffix.lower()
+    pages = []
+
+    if ext == ".pdf":
+        doc = pymupdf.open(file_path)
+        for i, page in enumerate(doc, start=1):
+            pages.append({
+                "filename": file_path.name,
+                "page": i,
+                "text": page.get_text(),
+            })
+
+    elif ext in (".txt", ".md"):
+        text = file_path.read_text(encoding="utf-8", errors="ignore")
+        pages.append({
+            "filename": file_path.name,
+            "page": 1,
+            "text": text,
+        })
+
+    elif ext == ".docx":
+        doc = Document(file_path)
+        full_text = "\n".join(p.text for p in doc.paragraphs if p.text.strip())
+        pages.append({
+            "filename": file_path.name,
+            "page": 1,
+            "text": full_text,
+        })
+
+    return pages
